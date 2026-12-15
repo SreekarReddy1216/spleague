@@ -108,11 +108,11 @@ test('5-8: Tied leaderboard works overall and per-match with exact totals', () =
   assert.equal(leaderboard.length, 10);
   assert.equal(teams.ace.totalEliminations, 200);
   assert.equal(teams.intrepid.totalEliminations, 200);
-  assert.equal(teams.ace.mvpCount, 1);
+  assert.equal(teams.ace.mvpCount, 3);
   assert.equal(teams.intrepid.mvpCount, 1);
 
   const expected: Array<[number, string, number, number]> = [
-    [1, 'Sreekar', 66, 1],
+    [1, 'Sreekar', 66, 3],
     [2, 'Vansh', 53, 0],
     [3, 'Harsh', 52, 1],
     [3, 'Ankur', 52, 0],
@@ -319,8 +319,8 @@ test('13-14: Schema v1->v2 migration preserves Harsh Match 2 MVP & updated IGNs,
   const teamCsv = exportTeamAnalyticsCSV(migrated);
 
   assert.match(matchesCsv, /2,COMPLETED,YES,Day 1,INTREPID ESPORTS,49,57,106,N\/A,N\/A,N\/A,N\/A,N\/A,Harsh/);
-  assert.match(matchesCsv, /3,COMPLETED,YES,Rescheduled • Day 2,TEAM ACE,55,48,103,11857,11972,23829/);
-  assert.match(matchesCsv, /4,COMPLETED,YES,Day 2 • Match 4,TEAM ACE,42,43,85,13572,13456,27028/);
+  assert.match(matchesCsv, /3,COMPLETED,YES,Rescheduled • Day 2,TEAM ACE,55,48,103,11857,11972,23829,6\.8,6\.1,Sreekar/);
+  assert.match(matchesCsv, /4,COMPLETED,YES,Day 2 • Match 4,TEAM ACE,42,43,85,13572,13456,27028,.*,Sreekar/);
   assert.match(playersCsv, /Harsh,CoolharshOP,INTREPID ESPORTS/);
   assert.match(leaderboardCsv, /Avg Rating \/10/);
   assert.match(teamCsv, /TEAM ACE,3,1,75\.0,200/);

@@ -1,6 +1,6 @@
 {
   "backendConnected": false,
-  "serverTime": "2026-12-15T19:09:52.719Z",
+  "serverTime": "2026-12-15T19:11:15.893Z",
   "activeTournamentId": "tour_spl_s1",
   "rules": {
     "id": "default_rules",
@@ -69,9 +69,9 @@
       "avatar": "/assets/aistudio/Harsh_15613f05.jpeg",
       "tierLabel": "PRO",
       "initialBasePriceInr": 100000000,
-      "currentBasePriceInr": 301400000,
+      "currentBasePriceInr": 269000000,
       "createdAt": "2026-12-14T12:00:00.000Z",
-      "updatedAt": "2026-12-15T19:09:52.711Z"
+      "updatedAt": "2026-12-15T19:11:15.884Z"
     },
     {
       "id": "player_manish",
@@ -930,9 +930,11 @@
       "teamAId": "ace",
       "teamBId": "intrepid",
       "winnerTeamId": "ace",
-      "notes": "Team Ace won Match 3 (Rank 1: Team Ace — 10 wins; Rank 2: INTREPID ESPORTS — 9 wins), taking a 2–1 series lead. No official Match MVP declared.",
+      "notes": "Team Ace won Match 3 (Rank 1: Team Ace — 10 wins; Rank 2: INTREPID ESPORTS — 9 wins), taking a 2–1 series lead. Official Match MVP: Sreekar (Shadryx Playz) — 20 eliminations.",
       "screenshots": [],
-      "mvpPlayerIds": [],
+      "mvpPlayerIds": [
+        "player_sreekar"
+      ],
       "performances": [
         {
           "id": "perf_m3_vansh",
@@ -1118,9 +1120,11 @@
       "teamAId": "ace",
       "teamBId": "intrepid",
       "winnerTeamId": "ace",
-      "notes": "Team Ace won Match 4 (Screenshot lobby slots: Rank 1 Team 2 — 10 wins [Team Ace]; Rank 2 Team 1 — 9 wins [INTREPID ESPORTS]), taking a 3–1 series lead. No official Match MVP declared.",
+      "notes": "Team Ace won Match 4 (Screenshot lobby slots: Rank 1 Team 2 — 10 wins [Team Ace]; Rank 2 Team 1 — 9 wins [INTREPID ESPORTS]), taking a 3–1 series lead. Official Match MVP: Sreekar (Shadryx Playz) — 15 eliminations.",
       "screenshots": [],
-      "mvpPlayerIds": [],
+      "mvpPlayerIds": [
+        "player_sreekar"
+      ],
       "performances": [
         {
           "id": "perf_m4_vansh",
@@ -1382,6 +1386,58 @@
   ],
   "valuations": [
     {
+      "id": "val_auto_mxp2urao_4ab8e664",
+      "playerId": "player_harsh",
+      "tournamentId": "tour_spl_s1",
+      "matchId": "match_s1_4",
+      "oldBasePriceInr": 220000000,
+      "valuationAnchorInr": 220000000,
+      "previousMarketPriceInr": 301400000,
+      "tournamentMedianScore": 40.3,
+      "formulaVersion": "relative-exp2-v2.0",
+      "triggerEvent": "MIGRATION_V12_SREKAR_3_MVPS",
+      "suggestedBasePriceInr": 269000000,
+      "finalBasePriceInr": 269000000,
+      "changePct": 22.26,
+      "performanceIndex": 0.693,
+      "trendDirection": "RISING",
+      "sourceType": "AUTO_RECALC",
+      "breakdown": {
+        "performanceScore": 69.3,
+        "tournamentMedianScore": 40.3,
+        "valuationAnchorInr": 220000000,
+        "previousMarketPriceInr": 301400000,
+        "formulaVersion": "relative-exp2-v2.0",
+        "triggerEvent": "MIGRATION_V12_SREKAR_3_MVPS",
+        "factorScores": {
+          "eliminationsScore": 79,
+          "priorRecordScore": 76,
+          "matchMvpScore": 33,
+          "overallMvpScore": null
+        },
+        "effectiveWeightsPct": {
+          "eliminations": 50,
+          "priorRecord": 31.3,
+          "matchMvp": 18.8,
+          "overallMvp": 0
+        },
+        "overallMvpApplied": false,
+        "matchesPlayed": 4,
+        "priorMatchesCount": 3,
+        "totalEliminations": 52,
+        "avgElims": 13,
+        "mvps": 1,
+        "isOverallTournamentMvp": false,
+        "sampleDampener": 1,
+        "smoothingFactor": 1
+      },
+      "status": "APPROVED",
+      "reason": "Score 69.3/100 vs Median 40.3 (+22.26%) • Kills 52E (13.0 avg • 50% wt) • Prior 3M (31.3% wt) • Match MVP 1 (18.8% wt) • Overall MVP Undeclared (Excluded)",
+      "reviewedBy": "Automated Valuation Engine",
+      "createdAt": "2026-12-15T19:11:15.884Z",
+      "reviewedAt": "2026-12-15T19:11:15.884Z"
+    },
+    {
       "id": "val_auto_mxp2sz4b_470961c6",
       "playerId": "player_ajay",
       "tournamentId": "tour_spl_s1",
@@ -1635,7 +1691,7 @@
         "sampleDampener": 1,
         "smoothingFactor": 1
       },
-      "status": "APPROVED",
+      "status": "SUPERSEDED",
       "reason": "Match recalculation (relative-exp2-v2.0) • Score 85.7/100 vs Median 40.3 (+36.98%) • Kills 52E (13.0 avg • 50% wt) • Prior 3M (31.3% wt) • Match MVP 1 (18.8% wt) • Overall MVP Undeclared (Excluded)",
       "reviewedBy": "Automated Valuation Engine",
       "createdAt": "2026-12-15T19:09:52.711Z",
@@ -4944,6 +5000,28 @@
   ],
   "auditLogs": [
     {
+      "id": "audit_mxp2urao_2cb8fa85",
+      "actorUserId": "system",
+      "actorName": "Season 1 MVP Correction (v12)",
+      "action": "VALUATION_AUTO_PUBLISHED",
+      "entityType": "tournament",
+      "entityId": "tour_spl_s1",
+      "summary": "Auto-published relative-exp2-v2.0 market valuations for 1 player(s) (1 superseded, 9 unchanged)",
+      "reason": "AUTO_RECALC triggered by MIGRATION_V12_SREKAR_3_MVPS",
+      "createdAt": "2026-12-15T19:11:15.884Z"
+    },
+    {
+      "id": "audit_sreekar_mvps_mxp2urao",
+      "actorUserId": "system",
+      "actorName": "Season 1 MVP Correction (v12)",
+      "action": "MVP_AWARDS_UPDATED",
+      "entityType": "tournament",
+      "entityId": "tour_spl_s1",
+      "summary": "Recorded official Match 3 & Match 4 MVP awards for Sreekar (3 total MVPs: Match 1, Match 3, Match 4).",
+      "reason": "User update confirming Sreekar earned 3 Season 1 Match MVP awards (Match 2 MVP Harsh preserved).",
+      "createdAt": "2026-12-15T19:11:15.884Z"
+    },
+    {
       "id": "audit_mxp2sz4b_4b34cd0d",
       "actorUserId": "system",
       "actorName": "Match 4 Official Result Import (v11)",
@@ -5185,7 +5263,7 @@
           "totalEliminations": 200,
           "totalDamageDealt": 39054,
           "avgRating": 6.9,
-          "mvpCount": 1
+          "mvpCount": 3
         },
         {
           "team": {
@@ -5217,9 +5295,9 @@
           "auctionBudgetInr": 1000000000,
           "totalSpentInr": 930000000,
           "remainingBudgetInr": 70000000,
-          "combinedCurrentValuationInr": 1069100000,
-          "squadValueDeltaInr": 139100000,
-          "squadValueDeltaPct": 15,
+          "combinedCurrentValuationInr": 1036700000,
+          "squadValueDeltaInr": 106700000,
+          "squadValueDeltaPct": 11.5,
           "wins": 1,
           "losses": 3,
           "totalEliminations": 200,
@@ -5373,9 +5451,9 @@
             "avatar": "/assets/aistudio/Harsh_15613f05.jpeg",
             "tierLabel": "PRO",
             "initialBasePriceInr": 100000000,
-            "currentBasePriceInr": 301400000,
+            "currentBasePriceInr": 269000000,
             "createdAt": "2026-12-14T12:00:00.000Z",
-            "updatedAt": "2026-12-15T19:09:52.711Z"
+            "updatedAt": "2026-12-15T19:11:15.884Z"
           },
           "tournamentId": "tour_spl_s1",
           "teamId": "intrepid",
@@ -5384,18 +5462,18 @@
           "previousTournamentBasePriceInr": null,
           "auctionBasePriceInr": 100000000,
           "actualPurchasePriceInr": 220000000,
-          "currentBasePriceInr": 301400000,
+          "currentBasePriceInr": 269000000,
           "matchesPlayed": 4,
           "totalEliminations": 52,
           "totalDamageDealt": 9696,
           "avgRating": 7.3,
           "mvpCount": 1,
-          "valuationDeltaInr": 81400000,
-          "valuationDeltaPct": 37,
-          "marketDeltaFromInitialInr": 201400000,
-          "marketDeltaFromInitialPct": 201.4,
+          "valuationDeltaInr": 49000000,
+          "valuationDeltaPct": 22.3,
+          "marketDeltaFromInitialInr": 169000000,
+          "marketDeltaFromInitialPct": 169,
           "trendDirection": "RISING",
-          "performanceScore": 85.7,
+          "performanceScore": 69.3,
           "pendingValuationCount": 0,
           "holdValuationCount": 0
         },
@@ -5525,7 +5603,7 @@
           "totalEliminations": 66,
           "totalDamageDealt": 9780,
           "avgRating": 8.5,
-          "mvpCount": 1,
+          "mvpCount": 3,
           "valuationDeltaInr": 102500000,
           "valuationDeltaPct": 51.2,
           "marketDeltaFromInitialInr": 102500000,
@@ -5595,7 +5673,7 @@
           "totalEliminations": 66,
           "totalDamageDealt": 9780,
           "avgRating": 8.5,
-          "mvpCount": 1
+          "mvpCount": 3
         },
         {
           "rank": 2,
@@ -5658,17 +5736,17 @@
             "avatar": "/assets/aistudio/Harsh_15613f05.jpeg",
             "tierLabel": "PRO",
             "initialBasePriceInr": 100000000,
-            "currentBasePriceInr": 301400000,
+            "currentBasePriceInr": 269000000,
             "createdAt": "2026-12-14T12:00:00.000Z",
-            "updatedAt": "2026-12-15T19:09:52.711Z"
+            "updatedAt": "2026-12-15T19:11:15.884Z"
           },
           "teamId": "intrepid",
           "teamName": "INTREPID",
           "role": "DRAFTED",
           "basePriceInr": 100000000,
           "auctionPriceInr": 220000000,
-          "currentMarketInr": 301400000,
-          "marketDeltaPct": 36.98,
+          "currentMarketInr": 269000000,
+          "marketDeltaPct": 22.26,
           "matchesPlayed": 4,
           "totalEliminations": 52,
           "totalDamageDealt": 9696,
@@ -5859,7 +5937,7 @@
       "totalEliminations": 66,
       "totalDamageDealt": 9780,
       "avgRating": 8.5,
-      "mvpCount": 1
+      "mvpCount": 3
     },
     {
       "rank": 2,
@@ -5922,17 +6000,17 @@
         "avatar": "/assets/aistudio/Harsh_15613f05.jpeg",
         "tierLabel": "PRO",
         "initialBasePriceInr": 100000000,
-        "currentBasePriceInr": 301400000,
+        "currentBasePriceInr": 269000000,
         "createdAt": "2026-12-14T12:00:00.000Z",
-        "updatedAt": "2026-12-15T19:09:52.711Z"
+        "updatedAt": "2026-12-15T19:11:15.884Z"
       },
       "teamId": "intrepid",
       "teamName": "INTREPID",
       "role": "DRAFTED",
       "basePriceInr": 100000000,
       "auctionPriceInr": 220000000,
-      "currentMarketInr": 301400000,
-      "marketDeltaPct": 36.98,
+      "currentMarketInr": 269000000,
+      "marketDeltaPct": 22.26,
       "matchesPlayed": 4,
       "totalEliminations": 52,
       "totalDamageDealt": 9696,
