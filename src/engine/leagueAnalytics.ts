@@ -504,19 +504,19 @@ export function computeCanonicalFinancialSummary(
   const purchasedEntries =
     soldLots.length > 0
       ? soldLots.map((l) => ({
-          playerId: l.playerId,
-          teamId: l.winningTeamId,
-          priceInr: l.purchasePriceInr ?? l.basePriceInr,
-          method: l.method || 'NORMAL_SOLD',
-          basePriceInr: l.basePriceInr,
-        }))
+        playerId: l.playerId,
+        teamId: l.winningTeamId,
+        priceInr: l.purchasePriceInr ?? l.basePriceInr,
+        method: l.method || 'NORMAL_SOLD',
+        basePriceInr: l.basePriceInr,
+      }))
       : rosters.map((r) => ({
-          playerId: r.playerId,
-          teamId: r.teamId,
-          priceInr: r.purchasePriceInr,
-          method: 'NORMAL_SOLD',
-          basePriceInr: r.auctionBasePriceInr,
-        }));
+        playerId: r.playerId,
+        teamId: r.teamId,
+        priceInr: r.purchasePriceInr,
+        method: 'NORMAL_SOLD',
+        basePriceInr: r.auctionBasePriceInr,
+      }));
 
   const soldCount = purchasedEntries.length;
   const averagePurchasePriceInr =
@@ -632,7 +632,10 @@ export function buildCanonicalTournamentComputed(
       completedMatches: completedMatches.length,
       postponedMatches,
       upcomingMatches,
-      remainingMatches: Math.max(0, totalExpected - completedMatches.length),
+      remainingMatches:
+        tour?.status === 'COMPLETED' || tour?.championTeamId
+          ? 0
+          : Math.max(0, totalExpected - completedMatches.length),
       totalEliminations,
       totalDamageDealt: dmgVals.length > 0 ? dmgVals.reduce((a, b) => a + b, 0) : null,
     },

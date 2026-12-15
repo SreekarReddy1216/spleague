@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Crown, Search } from 'lucide-react';
+import { Crown, Search, Trophy } from 'lucide-react';
 import { classifyRating } from '../../engine/gameAnalyticsEngine';
 import {
   computeTournamentLeaderboard,
@@ -115,25 +115,50 @@ export function LeagueTournamentViews({
               <span className="rounded-sm border border-outline-strong bg-surface px-2 py-0.5 text-on-surface">
                 {tournament?.format}
               </span>
+              {champion && (
+                <StatusPill status="SEASON COMPLETED" tone="gold" />
+              )}
               {seriesScore.postponedMatches > 0 && (
                 <StatusPill status={`${seriesScore.postponedMatches} POSTPONED`} tone="warning" />
               )}
             </div>
 
-            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-gold">
               {champion
-                ? `CHAMPION: ${champion.name}`
-                : `${seriesScore.completedMatches} / ${tournament?.totalMatches ?? 9} MATCHES COMPLETED`}
+                ? `SEASON 1 CHAMPIONS: ${champion.name} (${teamA?.wins ?? 4}–${teamB?.wins ?? 1})`
+                : `${seriesScore.completedMatches} / ${tournament?.totalMatches ?? 7} MATCHES COMPLETED`}
             </span>
           </div>
 
           <div className="p-4 sm:p-5">
+            {champion && teamA && teamB && (
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-sm border border-gold/45 bg-ace/10 px-4 py-3">
+                <div className="space-y-0.5">
+                  <div className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-gold">
+                    <Trophy className="h-3.5 w-3.5" /> SEASON 1 CHAMPIONS • BEST OF {tournament?.totalMatches ?? 7} COMPLETED
+                  </div>
+                  <div className="font-headline text-xl font-extrabold uppercase tracking-wide text-on-surface sm:text-2xl">
+                    {champion.name} WON THE SERIES {teamA.wins}–{teamB.wins} VS {teamB.team.id === champion.id ? teamA.team.name : teamB.team.name} (RUNNER-UP)
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onNavigateTab('game-analytics');
+                  }}
+                  className="rounded-sm border border-gold/50 bg-gold/15 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-gold hover:bg-gold/25"
+                >
+                  Open Series Finale Recap →
+                </button>
+              </div>
+            )}
+
             <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 border-b border-outline pb-2.5">
               <h1 className="font-headline text-2xl font-extrabold uppercase tracking-wide text-on-surface sm:text-3xl">
                 {tournament?.name}
               </h1>
               <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-on-surface-muted">
-                FIRST TO {tournament?.winsToChampionship ?? 5} WINS
+                FIRST TO {tournament?.winsToChampionship ?? 4} WINS
               </span>
             </div>
 
@@ -238,15 +263,21 @@ export function LeagueTournamentViews({
 
             {/* Segmented Match Rail */}
             <div className="mt-4 overflow-x-auto pb-1">
-              <div className="grid min-w-[640px] grid-cols-9 gap-1.5">
+              <div
+                className="grid min-w-[600px] gap-1.5"
+                style={{ gridTemplateColumns: `repeat(${Math.max(1, tourMatches.length)}, minmax(0, 1fr))` }}
+              >
                 {tourMatches.map((m) => {
                   const winner = snapshot.teams.find((t) => t.id === m.winnerTeamId);
+                  const isClincher = Boolean(champion && m.status === 'COMPLETED' && latestDone?.id === m.id);
                   const borderColor =
-                    m.status === 'COMPLETED' && winner
-                      ? winner.accentHex
-                      : m.status === 'POSTPONED'
-                        ? '#F59E0B'
-                        : '#262A35';
+                    isClincher
+                      ? '#EAB308'
+                      : m.status === 'COMPLETED' && winner
+                        ? winner.accentHex
+                        : m.status === 'POSTPONED'
+                          ? '#F59E0B'
+                          : '#262A35';
                   return (
                     <button
                       key={m.id}
@@ -255,14 +286,22 @@ export function LeagueTournamentViews({
                         setSelectedMatchId(m.id);
                         onNavigateTab('matches');
                       }}
-                      className="rounded-sm border border-outline bg-surface-secondary px-2.5 py-2 text-left transition-colors hover:border-outline-strong hover:bg-surface-elevated"
+                      className={`rounded-sm border border-outline bg-surface-secondary px-2.5 py-2 text-left transition-colors hover:border-outline-strong hover:bg-surface-elevated ${
+                        m.status === 'NOT_PLAYED' ? 'opacity-65' : ''
+                      }`}
                       style={{ borderTopWidth: '2px', borderTopColor: borderColor }}
                     >
                       <div className="font-headline text-sm font-bold uppercase text-on-surface">
                         M{m.matchNumber}
                       </div>
                       <div className="mt-0.5 truncate font-mono text-[9px] font-bold uppercase text-on-surface-muted">
-                        {m.status === 'COMPLETED' && winner ? `${winner.shortName} WIN` : m.status}
+                        {isClincher
+                          ? `${winner?.shortName} • TITLE`
+                          : m.status === 'COMPLETED' && winner
+                            ? `${winner.shortName} WIN`
+                            : m.status === 'NOT_PLAYED'
+                              ? 'NOT PLAYED'
+                              : m.status}
                       </div>
                     </button>
                   );
@@ -356,15 +395,25 @@ export function LeagueTournamentViews({
               <button
                 type="button"
                 onClick={() => {
-                  if (nextScheduled) setSelectedMatchId(nextScheduled.id);
-                  onNavigateTab('matches');
+                  if (champion) {
+                    onNavigateTab('game-analytics');
+                  } else if (nextScheduled) {
+                    setSelectedMatchId(nextScheduled.id);
+                    onNavigateTab('matches');
+                  } else {
+                    onNavigateTab('matches');
+                  }
                 }}
                 className="text-right text-on-surface-muted hover:text-on-surface"
               >
-                <strong className="text-amber-300">Next Fixture:</strong>{' '}
-                {nextScheduled
-                  ? `M${nextScheduled.matchNumber} (${nextScheduled.status})`
-                  : 'Series Concluded'}
+                <strong className={champion ? 'text-gold' : 'text-amber-300'}>
+                  {champion ? 'Champion:' : 'Next Fixture:'}
+                </strong>{' '}
+                {champion
+                  ? `${champion.name} (4–1 Final)`
+                  : nextScheduled
+                    ? `M${nextScheduled.matchNumber} (${nextScheduled.status})`
+                    : 'Series Concluded'}
               </button>
             </div>
           </div>
@@ -596,6 +645,14 @@ export function LeagueTournamentViews({
 
                     {activeMatch.performances.length > 0 ? (
                       <div className="space-y-4">
+                        {totDmg === null && activeMatch.status === 'COMPLETED' && (
+                          <StatusNotice
+                            variant="info"
+                            compact
+                            title={`Match ${activeMatch.matchNumber} Damage Telemetry Unavailable`}
+                            description="Damage statistics for this match were not recorded and are shown as N/A (never estimated or invented)."
+                          />
+                        )}
                         <div className="grid grid-cols-2 gap-2.5 font-mono text-xs tabular-nums">
                           <div
                             className="broadcast-subpanel flex items-center justify-between px-3 py-2"
@@ -707,6 +764,12 @@ export function LeagueTournamentViews({
                           );
                         })}
                       </div>
+                    ) : activeMatch.status === 'NOT_PLAYED' ? (
+                      <StatusNotice
+                        variant="info"
+                        title={`Match ${activeMatch.matchNumber} Not Played / Not Required`}
+                        description={`Series concluded in ${tournament?.format ?? 'Best of 7'} after Match 5 (${tournament?.championTeamId ? snapshot.teams.find((t) => t.id === tournament.championTeamId)?.name ?? 'Winner' : 'Champion'} won 4–1). This fixture is not counted as a loss, forfeit, or stat entry.`}
+                      />
                     ) : (
                       <StatusNotice
                         variant="empty"
