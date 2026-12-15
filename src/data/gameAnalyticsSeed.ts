@@ -175,6 +175,19 @@ export function createSeedMatches(): GameMatch[] {
     { playerId: 'player_deepak', eliminations: 9, damageDealt: 1865, timesEliminated: null, damageTaken: null, assists: 9, survivalTimeSeconds: 1912, placementContribution: null },
   ];
 
+  const match4Stats: PlayerMatchStats[] = [
+    { playerId: 'player_vansh', eliminations: 14, damageDealt: 4111, timesEliminated: 8, damageTaken: 2983, assists: 5, survivalTimeSeconds: null, placementContribution: null },
+    { playerId: 'player_prashanth', eliminations: 7, damageDealt: 2016, timesEliminated: 7, damageTaken: 2107, assists: 10, survivalTimeSeconds: null, placementContribution: null },
+    { playerId: 'player_sreekar', eliminations: 15, damageDealt: 3553, timesEliminated: 9, damageTaken: 2941, assists: 6, survivalTimeSeconds: null, placementContribution: null },
+    { playerId: 'player_arpit', eliminations: 3, damageDealt: 2348, timesEliminated: 7, damageTaken: 1799, assists: 14, survivalTimeSeconds: null, placementContribution: null },
+    { playerId: 'player_sai', eliminations: 3, damageDealt: 1544, timesEliminated: 12, damageTaken: 3636, assists: 11, survivalTimeSeconds: null, placementContribution: null },
+    { playerId: 'player_ajay', eliminations: 6, damageDealt: 1365, timesEliminated: 7, damageTaken: 2518, assists: 8, survivalTimeSeconds: null, placementContribution: null },
+    { playerId: 'player_ankur', eliminations: 11, damageDealt: 4154, timesEliminated: 7, damageTaken: 1777, assists: 15, survivalTimeSeconds: null, placementContribution: null },
+    { playerId: 'player_manish', eliminations: 7, damageDealt: 1997, timesEliminated: 11, damageTaken: 3304, assists: 9, survivalTimeSeconds: null, placementContribution: null },
+    { playerId: 'player_harsh', eliminations: 9, damageDealt: 3641, timesEliminated: 9, damageTaken: 3436, assists: 11, survivalTimeSeconds: null, placementContribution: null },
+    { playerId: 'player_deepak', eliminations: 10, damageDealt: 2299, timesEliminated: 8, damageTaken: 2544, assists: 10, survivalTimeSeconds: null, placementContribution: null },
+  ];
+
   const matches: GameMatch[] = [
     {
       id: 'match_1',
@@ -218,9 +231,23 @@ export function createSeedMatches(): GameMatch[] {
       screenshots: [],
       playerStats: match3Stats,
     },
+    {
+      id: 'match_4',
+      matchNumber: 4,
+      day: 2,
+      scheduledDayLabel: 'Day 2 • Match 4',
+      status: 'COMPLETED',
+      published: true,
+      winnerId: 'ace',
+      mvpPlayerIds: [],
+      date: 'Day 2 • Match 4',
+      notes: 'Team Ace won Match 4 (Screenshot lobby slots: Rank 1 Team 2 — 10 wins [Team Ace]; Rank 2 Team 1 — 9 wins [INTREPID ESPORTS]), taking a 3–1 series lead. No official Match MVP declared.',
+      screenshots: [],
+      playerStats: match4Stats,
+    },
   ];
 
-  for (let n = 4; n <= 9; n++) {
+  for (let n = 5; n <= 9; n++) {
     const day = getDayForMatch(n);
     matches.push({
       id: `match_${n}`,
