@@ -511,11 +511,10 @@ export function LeagueTournamentViews({
                     key={m.id}
                     type="button"
                     onClick={() => setSelectedMatchId(m.id)}
-                    className={`min-w-[190px] shrink-0 rounded-sm border p-3 text-left transition-colors lg:min-w-0 lg:w-full ${
-                      isSelected
+                    className={`min-w-[190px] shrink-0 rounded-sm border p-3 text-left transition-colors lg:min-w-0 lg:w-full ${isSelected
                         ? 'border-primary bg-surface-elevated/60'
                         : 'border-outline bg-surface-card hover:border-outline-strong'
-                    }`}
+                      }`}
                     style={{ borderLeftWidth: '3px', borderLeftColor: accent }}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -647,6 +646,7 @@ export function LeagueTournamentViews({
                                       <th className="px-2 py-2 text-right">Deaths</th>
                                       <th className="px-2 py-2 text-right">Taken</th>
                                       <th className="px-2 py-2 text-right">Assists</th>
+                                      <th className="px-2 py-2 text-right">Surv</th>
                                       <th className="px-3 py-2 text-right">Rating</th>
                                     </tr>
                                   </thead>
@@ -684,6 +684,11 @@ export function LeagueTournamentViews({
                                           </td>
                                           <td className="px-2 py-2 text-right text-on-surface-muted">
                                             {row.assists ?? 'N/A'}
+                                          </td>
+                                          <td className="px-2 py-2 text-right text-on-surface-muted">
+                                            {row.survivalTimeSeconds !== null
+                                              ? `${row.survivalTimeSeconds}s`
+                                              : 'N/A'}
                                           </td>
                                           <td className="px-3 py-2 text-right">
                                             <RatingBadge
@@ -766,22 +771,20 @@ export function LeagueTournamentViews({
                 <button
                   type="button"
                   onClick={() => setLbScopeTour('TOURNAMENT')}
-                  className={`rounded-sm px-2.5 py-1 font-mono text-[10px] font-bold uppercase transition-colors ${
-                    lbScopeTour === 'TOURNAMENT'
+                  className={`rounded-sm px-2.5 py-1 font-mono text-[10px] font-bold uppercase transition-colors ${lbScopeTour === 'TOURNAMENT'
                       ? 'bg-primary text-on-primary'
                       : 'text-on-surface-muted hover:text-on-surface'
-                  }`}
+                    }`}
                 >
                   {tournament?.season}
                 </button>
                 <button
                   type="button"
                   onClick={() => setLbScopeTour('ALL_TIME')}
-                  className={`rounded-sm px-2.5 py-1 font-mono text-[10px] font-bold uppercase transition-colors ${
-                    lbScopeTour === 'ALL_TIME'
+                  className={`rounded-sm px-2.5 py-1 font-mono text-[10px] font-bold uppercase transition-colors ${lbScopeTour === 'ALL_TIME'
                       ? 'bg-primary text-on-primary'
                       : 'text-on-surface-muted hover:text-on-surface'
-                  }`}
+                    }`}
                 >
                   All-Time
                 </button>
@@ -920,13 +923,12 @@ export function LeagueTournamentViews({
                       <span className="block text-[9px] text-on-surface-muted">MARKET</span>
                       <strong className="text-gold">{formatCroresShort(row.currentMarketInr)}</strong>{' '}
                       <span
-                        className={`font-bold ${
-                          row.marketDeltaPct > 0
+                        className={`font-bold ${row.marketDeltaPct > 0
                             ? 'text-emerald-400'
                             : row.marketDeltaPct < 0
                               ? 'text-red-400'
                               : 'text-on-surface-muted'
-                        }`}
+                          }`}
                       >
                         ({row.marketDeltaPct > 0 ? `+${row.marketDeltaPct}%` : `${row.marketDeltaPct}%`})
                       </span>
@@ -1006,13 +1008,12 @@ export function LeagueTournamentViews({
                         </td>
                         <td className="px-2 py-2.5 text-right">
                           <span
-                            className={`inline-block rounded-sm px-1.5 py-0.5 font-bold ${
-                              row.marketDeltaPct > 0
+                            className={`inline-block rounded-sm px-1.5 py-0.5 font-bold ${row.marketDeltaPct > 0
                                 ? 'bg-emerald-500/15 text-emerald-400'
                                 : row.marketDeltaPct < 0
                                   ? 'bg-red-500/15 text-red-400'
                                   : 'bg-surface-secondary text-on-surface-muted'
-                            }`}
+                              }`}
                           >
                             {row.marketDeltaPct > 0
                               ? `+${row.marketDeltaPct}%`

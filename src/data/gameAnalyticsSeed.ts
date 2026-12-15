@@ -162,6 +162,19 @@ export function createSeedMatches(): GameMatch[] {
     { playerId: 'player_deepak', eliminations: 9, damageDealt: null, timesEliminated: null, damageTaken: null, assists: null, survivalTimeSeconds: null, placementContribution: null },
   ];
 
+  const match3Stats: PlayerMatchStats[] = [
+    { playerId: 'player_vansh', eliminations: 16, damageDealt: 3795, timesEliminated: null, damageTaken: null, assists: 15, survivalTimeSeconds: 2050, placementContribution: null },
+    { playerId: 'player_prashanth', eliminations: 2, damageDealt: 677, timesEliminated: null, damageTaken: null, assists: 9, survivalTimeSeconds: 1914, placementContribution: null },
+    { playerId: 'player_sreekar', eliminations: 20, damageDealt: 2509, timesEliminated: null, damageTaken: null, assists: 4, survivalTimeSeconds: 1777, placementContribution: null },
+    { playerId: 'player_arpit', eliminations: 4, damageDealt: 1962, timesEliminated: null, damageTaken: null, assists: 10, survivalTimeSeconds: 1928, placementContribution: null },
+    { playerId: 'player_sai', eliminations: 13, damageDealt: 2914, timesEliminated: null, damageTaken: null, assists: 12, survivalTimeSeconds: 1988, placementContribution: null },
+    { playerId: 'player_ajay', eliminations: 8, damageDealt: 2333, timesEliminated: null, damageTaken: null, assists: 14, survivalTimeSeconds: 1980, placementContribution: null },
+    { playerId: 'player_manish', eliminations: 7, damageDealt: 2015, timesEliminated: null, damageTaken: null, assists: 9, survivalTimeSeconds: 1677, placementContribution: null },
+    { playerId: 'player_ankur', eliminations: 12, damageDealt: 2832, timesEliminated: null, damageTaken: null, assists: 11, survivalTimeSeconds: 1894, placementContribution: null },
+    { playerId: 'player_harsh', eliminations: 12, damageDealt: 2927, timesEliminated: null, damageTaken: null, assists: 9, survivalTimeSeconds: 1755, placementContribution: null },
+    { playerId: 'player_deepak', eliminations: 9, damageDealt: 1865, timesEliminated: null, damageTaken: null, assists: 9, survivalTimeSeconds: 1912, placementContribution: null },
+  ];
+
   const matches: GameMatch[] = [
     {
       id: 'match_1',
@@ -195,15 +208,15 @@ export function createSeedMatches(): GameMatch[] {
       id: 'match_3',
       matchNumber: 3,
       day: 1,
-      scheduledDayLabel: 'Day 1 • Rescheduled',
-      status: 'POSTPONED',
+      scheduledDayLabel: 'Rescheduled • Day 2',
+      status: 'COMPLETED',
       published: true,
-      winnerId: null,
+      winnerId: 'ace',
       mvpPlayerIds: [],
-      date: 'Rescheduled',
-      notes: 'Postponed due to internet issues; rescheduled for the next day.',
+      date: 'Rescheduled • Day 2',
+      notes: 'Team Ace won Match 3 (Rank 1: Team Ace — 10 wins; Rank 2: INTREPID ESPORTS — 9 wins), taking a 2–1 series lead. No official Match MVP declared.',
       screenshots: [],
-      playerStats: createEmptyPlayerStats(),
+      playerStats: match3Stats,
     },
   ];
 
