@@ -531,20 +531,24 @@ export function MarketAndValuationView({
                   </div>
                   <div className="mt-2.5 grid grid-cols-3 gap-2 border-t border-outline pt-2 font-mono text-[11px] tabular-nums">
                     <div>
-                      <div className="text-[9px] text-on-surface-muted">PAID</div>
-                      <div className="text-sky-300">
-                        {item.role === 'CAPTAIN' ? 'Captain' : formatCroresShort(item.actualPurchasePriceInr)}
-                      </div>
+                      <div className="text-[9px] text-on-surface-muted">ORIG BASE</div>
+                      <div className="text-on-surface-muted">{formatCroresShort(item.auctionBasePriceInr)}</div>
                     </div>
                     <div>
                       <div className="text-[9px] text-on-surface-muted">MARKET</div>
                       <div className="font-bold text-gold">{formatCroresShort(item.currentBasePriceInr)}</div>
                     </div>
                     <div>
-                      <div className="text-[9px] text-on-surface-muted">ROI %</div>
-                      <div className={item.valuationDeltaPct !== null && item.valuationDeltaPct < 0 ? 'font-bold text-red-400' : 'font-bold text-emerald-400'}>
-                        {item.valuationDeltaPct !== null ? `${item.valuationDeltaPct >= 0 ? '+' : ''}${item.valuationDeltaPct}%` : '—'}
-                      </div>
+                      <div className="text-[9px] text-on-surface-muted">Δ VS BASE</div>
+                      {(() => {
+                        const lv = valuationsForTour.find((v) => v.playerId === item.player.id);
+                        const delta = lv ? lv.changePct : item.marketDeltaFromInitialPct;
+                        return (
+                          <div className={delta < 0 ? 'font-bold text-red-400' : delta > 0 ? 'font-bold text-emerald-400' : 'font-bold text-on-surface-muted'}>
+                            {delta > 0 ? `+${delta}%` : `${delta}%`}
+                          </div>
+                        );
+                      })()}
                     </div>
                   </div>
                 </button>
