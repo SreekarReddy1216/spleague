@@ -148,8 +148,47 @@ export function LeagueTournamentViews({
                   }}
                   className="rounded-sm border border-gold/50 bg-gold/15 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-gold hover:bg-gold/25"
                 >
-                  Open Series Finale Recap →
+                  Open Series Finale &amp; MVP Showcase →
                 </button>
+              </div>
+            )}
+
+            {champion && tournament?.status === 'COMPLETED' && (
+              <div className="mb-4 grid grid-cols-1 gap-3 lg:grid-cols-12">
+                <div className="overflow-hidden rounded-sm border border-gold/35 bg-black/50 lg:col-span-7">
+                  <ResilientImage
+                    src="/assets/champions/team-ace-s1-champions.jpg"
+                    alt="Team Ace — SPL Season 1 Champions (4–1)"
+                    className="h-auto w-full object-contain"
+                  />
+                </div>
+                <div className="flex flex-col justify-between overflow-hidden rounded-sm border border-gold/40 bg-black/50 p-3 lg:col-span-5">
+                  <div className="flex items-center justify-between border-b border-outline pb-2 font-mono text-[10px] font-bold uppercase tracking-widest">
+                    <span className="text-gold">SEASON 1 MVP • SREEKAR</span>
+                    <span className="text-on-surface-muted">75E • 15.0 AVG • 3 MVPs</span>
+                  </div>
+                  <div className="mt-2.5 flex items-center gap-3">
+                    <ResilientImage
+                      src="/assets/champions/sreekar-s1-mvp.jpg"
+                      alt="Sreekar — SPL Season 1 MVP"
+                      className="w-40 shrink-0 rounded-sm border border-outline object-contain sm:w-44"
+                    />
+                    <div className="space-y-1.5 font-mono text-xs">
+                      <div className="text-white">
+                        <strong>75</strong> Total Kills
+                      </div>
+                      <div className="text-ace">
+                        <strong>15.0</strong> Avg / Match
+                      </div>
+                      <div className="text-gold">
+                        <strong>3×</strong> Match MVP (M1, M3, M4)
+                      </div>
+                      <div className="pt-1 text-[10px] text-on-surface-muted">
+                        Season 2 Status: Upcoming (All Players Free Agents)
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             )}
 
@@ -961,6 +1000,7 @@ export function LeagueTournamentViews({
                         </div>
                         <div className="truncate font-mono text-[10px] text-on-surface-muted">
                           {row.player.ign} • {row.teamName}
+                          {row.player.rosterStatus === 'FREE_AGENT' ? ' • FREE AGENT' : ''}
                         </div>
                       </div>
                     </div>
@@ -1055,7 +1095,14 @@ export function LeagueTournamentViews({
                             </div>
                           </div>
                         </td>
-                        <td className="px-3 py-2.5 text-on-surface">{row.teamName}</td>
+                        <td className="px-3 py-2.5 text-on-surface">
+                          <span>{row.teamName}</span>
+                          {row.player.rosterStatus === 'FREE_AGENT' && (
+                            <span className="ml-1.5 inline-block rounded-sm border border-outline bg-surface-secondary px-1 py-0.5 text-[9px] font-bold uppercase text-emerald-300">
+                              FREE AGENT
+                            </span>
+                          )}
+                        </td>
                         <td className="px-2 py-2.5 text-right text-on-surface-muted">
                           {formatCroresShort(row.basePriceInr)}
                         </td>

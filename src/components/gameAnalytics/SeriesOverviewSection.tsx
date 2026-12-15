@@ -193,7 +193,7 @@ export function SeriesOverviewSection({
             <div className="rounded-sm border border-outline bg-black/45 p-4 lg:col-span-7">
               <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-bold uppercase tracking-widest text-gold">
                 <span>OFFICIAL MATCH MVP AWARDS ({completedSummaries.length} COMPLETED MATCHES)</span>
-                <span className="text-on-surface-muted">OVERALL TOURNAMENT MVP: NOT DECLARED</span>
+                <span className="text-gold">SEASON 1 MVP: SREEKAR (75E • 15.0 AVG • 3 MVPs)</span>
               </div>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
                 {completedSummaries.map((item) => {
@@ -235,6 +235,56 @@ export function SeriesOverviewSection({
                     </button>
                   );
                 })}
+              </div>
+            </div>
+          </div>
+
+          {/* Official Season 1 Champions & Season 1 MVP Showcase Photography */}
+          <div className="mt-5 grid grid-cols-1 gap-4 border-t border-outline pt-5 lg:grid-cols-12">
+            <div className="overflow-hidden rounded-sm border border-gold/35 bg-black/55 lg:col-span-7">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-outline bg-surface-secondary px-4 py-2.5 font-mono text-[10px] font-bold uppercase tracking-widest">
+                <span className="text-gold">SEASON 1 CHAMPIONS • TEAM ACE (4–1)</span>
+                <span className="text-on-surface-muted">BEST OF 7 • RUNNER-UP: INTREPID ESPORTS</span>
+              </div>
+              <div className="bg-black p-2">
+                <ResilientImage
+                  src="/assets/champions/team-ace-s1-champions.jpg"
+                  alt="SPL Season 1 Champions — Team Ace 4–1 INTREPID Esports"
+                  className="h-auto w-full rounded-sm object-contain"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-between overflow-hidden rounded-sm border border-gold/45 bg-black/55 lg:col-span-5">
+              <div className="flex items-center justify-between gap-2 border-b border-outline bg-surface-secondary px-4 py-2.5 font-mono text-[10px] font-bold uppercase tracking-widest">
+                <span className="inline-flex items-center gap-1.5 text-gold">
+                  <Crown className="h-3.5 w-3.5" /> SEASON 1 MVP • SREEKAR
+                </span>
+                <span className="text-ace">SHADRYX PLAYZ</span>
+              </div>
+              <div className="grid grid-cols-1 items-center gap-3 p-3 sm:grid-cols-12">
+                <div className="sm:col-span-6">
+                  <ResilientImage
+                    src="/assets/champions/sreekar-s1-mvp.jpg"
+                    alt="SPL Season 1 MVP — Sreekar (75 Eliminations, 15.0 Avg, 3 Match MVPs)"
+                    className="h-auto w-full rounded-sm border border-outline object-contain"
+                  />
+                </div>
+                <div className="space-y-2.5 font-mono sm:col-span-6">
+                  <div className="rounded border border-gold/35 bg-surface-card p-2.5">
+                    <div className="text-[9px] uppercase text-on-surface-muted">TOTAL ELIMINATIONS</div>
+                    <div className="font-headline text-2xl font-bold text-white">75</div>
+                  </div>
+                  <div className="rounded border border-outline bg-surface-card p-2.5">
+                    <div className="text-[9px] uppercase text-on-surface-muted">AVERAGE ELIMS / MATCH</div>
+                    <div className="font-headline text-2xl font-bold text-ace">15.0 (5M)</div>
+                  </div>
+                  <div className="rounded border border-gold/35 bg-surface-card p-2.5">
+                    <div className="text-[9px] uppercase text-on-surface-muted">MATCH MVP TITLES</div>
+                    <div className="font-headline text-xl font-bold text-gold">3 AWARDS</div>
+                    <div className="text-[10px] text-on-surface-muted">Match 1 • Match 3 • Match 4</div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

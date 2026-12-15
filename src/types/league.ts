@@ -23,6 +23,9 @@ export interface LeaguePlayer {
   tierLabel: 'ELITE' | 'PRO' | 'UNDERGODS' | 'CAPTAIN';
   initialBasePriceInr: number;
   currentBasePriceInr: number;
+  activeTeamId?: string | null;
+  rosterStatus?: 'FREE_AGENT' | 'ASSIGNED' | 'CAPTAIN';
+  isActiveCaptain?: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -70,6 +73,8 @@ export interface CaptainHistoryRecord {
   playerId: string;
   assignedAt: string;
   notes: string;
+  status?: 'ACTIVE' | 'HISTORICAL';
+  releasedAt?: string | null;
 }
 
 export interface AuctionSessionRecord {
