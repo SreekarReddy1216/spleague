@@ -1,5 +1,6 @@
 import staticLeagueSnapshotData from '../data/staticLeagueSnapshot.json';
 import staticLiveSessionData from '../data/staticLiveSession.json';
+import staticLiveSessionS2Data from '../data/staticLiveSessionS2.json';
 import type { AuctionState, GlobalBidIncrement, TeamId } from '../types/auction';
 import type { GameAnalyticsState, GameMatchStatus, GameTeamId } from '../types/gameAnalytics';
 import type { LeagueSnapshot } from '../types/league';
@@ -49,8 +50,11 @@ export function getStaticLeagueSnapshot(): LeagueSnapshot {
 }
 
 export function getStaticLiveAuctionSession(tournamentId: string): LiveAuctionSessionClient | null {
-  const session = staticLiveSessionData as unknown as LiveAuctionSessionClient;
-  return session.tournamentId === tournamentId ? session : null;
+  const s1 = staticLiveSessionData as unknown as LiveAuctionSessionClient;
+  const s2 = staticLiveSessionS2Data as unknown as LiveAuctionSessionClient;
+  if (s2.tournamentId === tournamentId) return s2;
+  if (s1.tournamentId === tournamentId) return s1;
+  return null;
 }
 
 export async function fetchLeagueSnapshot(): Promise<LeagueSnapshot> {

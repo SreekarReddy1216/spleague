@@ -1,7 +1,8 @@
-import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { BroadcastHeader } from './components/BroadcastHeader';
 import { ToastBanner, type ToastItem } from './components/ToastBanner';
 import { cloneDefaultState } from './data/defaultState';
+import { buildAuctionLobbyProfiles } from './engine/auctionProfileEngine';
 import { LoadingSkeletonGrid, StatusNotice } from './components/ui/BroadcastPrimitives';
 import {
   STATIC_DEMO_WRITE_ERROR,
@@ -128,12 +129,16 @@ function readRouteFromHash(): ScreenRoute {
 export default function App() {
   const [leagueSnapshot] = useState<LeagueSnapshot>(() => getStaticLeagueSnapshot());
   const [selectedTournamentId, setSelectedTournamentId] = useState<string>(
-    () => getStaticLeagueSnapshot().activeTournamentId || 'tour_spl_s1'
+    () => getStaticLeagueSnapshot().activeTournamentId || 'tour_spl_s2'
   );
   const [history, setHistory] = useState<HistoryState>(() => {
     const fallback = cloneDefaultState();
     const soundSettings = loadSoundPrefs(fallback.soundSettings);
-    const liveSession = getStaticLiveAuctionSession('tour_spl_s1');
+    const initialTourId = getStaticLeagueSnapshot().activeTournamentId || 'tour_spl_s2';
+    const liveSession =
+      getStaticLiveAuctionSession(initialTourId) ||
+      getStaticLiveAuctionSession('tour_spl_s2') ||
+      getStaticLiveAuctionSession('tour_spl_s1');
     const presentState = liveSession ? liveSession.state : fallback;
     return {
       past: [],
@@ -302,9 +307,28 @@ export default function App() {
   const handleReleasePlayer = () => notifyStaticReadOnly();
   const handleRemovePlayerFromPool = () => notifyStaticReadOnly();
 
+  // Sync archived auction session snapshot whenever the selected Season changes
+  useEffect(() => {
+    const nextSession = getStaticLiveAuctionSession(selectedTournamentId);
+    if (!nextSession) return;
+    setHistory((h) => ({
+      past: [],
+      present: {
+        ...nextSession.state,
+        soundMuted: h.present.soundSettings.muted,
+        soundSettings: h.present.soundSettings,
+      },
+      future: [],
+    }));
+  }, [selectedTournamentId]);
+
   const derivedGameAnalytics = leagueSnapshotToGameAnalyticsState(
     leagueSnapshot,
     selectedTournamentId
+  );
+  const lobbyProfiles = useMemo(
+    () => buildAuctionLobbyProfiles(leagueSnapshot, selectedTournamentId),
+    [leagueSnapshot, selectedTournamentId]
   );
 
   const staticArenaBanner = (
@@ -313,7 +337,7 @@ export default function App() {
         variant="info"
         compact
         title="Unavailable in Static Demo — Persistent Write Mode Disabled"
-        description="Live captain bidding, wheel spins, resets, and persistent database writes require the full-stack SQLite server. Viewing verified Season 1 auction history (₹145 Cr) and final squads."
+        description="Live captain bidding, wheel spins, resets, and persistent database writes require the full-stack SQLite server. Viewing verified Season 1 (₹145 Cr) and Season 2 (₹108.49 Cr) auction archives."
       />
     </div>
   );
@@ -336,9 +360,20 @@ export default function App() {
 
       {/* League Context & Sync Ticker */}
       {leagueSnapshot &&
-        ['home', 'tournaments', 'auctions', 'matches', 'players', 'market', 'analytics'].includes(
-          route
-        ) && (
+        [
+          'home',
+          'tournaments',
+          'auctions',
+          'matches',
+          'players',
+          'market',
+          'analytics',
+          'rankings',
+          'selection',
+          'arena',
+          'rosters',
+          'results',
+        ].includes(route) && (
           <div className="border-b border-outline bg-surface px-4 py-2 lg:px-6">
             <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
               <div className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto">
@@ -385,6 +420,7 @@ export default function App() {
                 selectedTournamentId={selectedTournamentId}
                 onSelectPlayer={(pid) => setCentralPlayerId(pid)}
                 onSelectTeam={(tid) => setCentralTeamId(tid)}
+                onSelectTournament={(tid) => setSelectedTournamentId(tid)}
                 onNavigateTab={(tab) => navigate(tab as ScreenRoute)}
               />
             </div>
@@ -406,9 +442,11 @@ export default function App() {
               <AuctionsAndRostersView
                 snapshot={leagueSnapshot}
                 selectedTournamentId={selectedTournamentId}
+                liveAuctionState={state}
                 onSelectPlayer={(pid) => setCentralPlayerId(pid)}
                 onSelectTeam={(tid) => setCentralTeamId(tid)}
                 onOpenInteractiveArena={() => navigate('arena')}
+                onOpenResults={() => navigate('results')}
               />
             </div>
           )}
@@ -531,6 +569,7 @@ export default function App() {
               {staticArenaBanner}
               <RandomSelection
                 state={state}
+                lobbyProfiles={lobbyProfiles}
                 onNavigate={navigate}
                 onStartSpin={handleStartSpin}
                 onCompleteSpin={handleCompleteSpin}
@@ -546,6 +585,7 @@ export default function App() {
               {staticArenaBanner}
               <LiveAuctionArena
                 state={state}
+                lobbyProfiles={lobbyProfiles}
                 canUndo={canUndo}
                 canRedo={canRedo}
                 onUndo={handleUndo}

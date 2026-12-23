@@ -6,7 +6,6 @@
   "version": 1,
   "canUndo": false,
   "canRedo": false,
-  "updatedAt": "2026-12-15T08:13:38.408Z",
   "state": {
     "schemaVersion": 3,
     "photoVersion": 4,
@@ -311,5 +310,6 @@
         "text": "Connected Season 1 Live Auction directly to SQLite (8 lots, 8 sold)."
       }
     ]
-  }
+  },
+  "updatedAt": "2026-12-15T08:13:38.408Z"
 }
